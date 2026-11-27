@@ -1,0 +1,55 @@
+' Macro: actualiza el libro, verifica los controles y exporta la hoja Resumen a PDF
+Option Explicit
+
+Sub ActualizarYExportarResumen()
+    Dim ws As Worksheet, pt As PivotTable, ruta As String
+    On Error GoTo Fallo
+    Application.ScreenUpdating = False
+
+    ' Comprueba que el CSV de datos este junto al libro (si lo guardaste en otra carpeta, cambia esta ruta por la de RutaCSV)
+    If Dir(ThisWorkbook.Path & Application.PathSeparator & "series_excel_2022_2026.csv") = "" Then
+        Application.ScreenUpdating = True
+        MsgBox "No encuentro series_excel_2022_2026.csv junto a este libro. Copia el archivo a la misma carpeta o cambia el parametro RutaCSV en Datos > Obtener datos > Opciones de consulta.", vbExclamation
+        Exit Sub
+    End If
+
+    ' Actualiza consultas, fórmulas y tablas del libro
+    ThisWorkbook.RefreshAll
+    Application.CalculateUntilAsyncQueriesDone
+    Application.CalculateFull
+
+    ' Refresca de nuevo las tablas dinámicas por si alguna no se actualiza con RefreshAll
+    For Each ws In ThisWorkbook.Worksheets
+        For Each pt In ws.PivotTables
+            pt.RefreshTable
+        Next pt
+    Next ws
+
+    ' Control de cuadratura (Resumen!B19): si falla, no se exporta
+    If ThisWorkbook.Worksheets("Resumen").Range("B19").Value <> "Todos coinciden" Then
+        Application.ScreenUpdating = True
+        MsgBox "Los controles no coinciden con los totales oficiales. No se exportó el PDF.", vbExclamation
+        Exit Sub
+    End If
+
+    ruta = ThisWorkbook.Path & Application.PathSeparator & "Resumen_turismo.pdf"
+
+    ' Hoja horizontal y de un ancho de página
+    With ThisWorkbook.Worksheets("Resumen").PageSetup
+        .Orientation = xlLandscape
+        .Zoom = False
+        .FitToPagesWide = 1
+        .FitToPagesTall = False
+    End With
+
+    ThisWorkbook.Worksheets("Resumen").ExportAsFixedFormat Type:=xlTypePDF, Filename:=ruta, _
+        Quality:=xlQualityStandard, OpenAfterPublish:=False
+
+    Application.ScreenUpdating = True
+    MsgBox "Resumen exportado en: " & ruta, vbInformation
+    Exit Sub
+
+Fallo:
+    Application.ScreenUpdating = True
+    MsgBox "La macro se detuvo por un error: " & Err.Description, vbCritical
+End Sub
