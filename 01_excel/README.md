@@ -33,4 +33,4 @@ Power Query lee `series_excel_2022_2026.csv` desde el parámetro `RutaCSV`. Para
 
 Muestra cuánto y cuándo cambió cada mercado, no por qué. No incluye reservas, gasto, ocupación ni costos de guías: el cálculo de guías usa un supuesto editable (60 turistas por guía) solo para ver la forma de la curva.
 
-Volver al [README principal](../README.md).
+Volver al [README principal](../README.md). 
