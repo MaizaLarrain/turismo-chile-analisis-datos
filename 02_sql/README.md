@@ -37,4 +37,4 @@ La base reproduce 7 totales oficiales sin diferencia (2017, 2022 a 2025, acumula
 
 Muestra cuánto y cuándo, no por qué. La entrada por región no es el destino visitado. Las cifras de 2025 y 2026 son preliminares y 2026 llega solo hasta julio. La ocupación de alojamiento (EMAT) incluye huéspedes chilenos y extranjeros y es de un solo mes.
 
-Volver al [README principal](../README.md).
+Volver al [README principal](../README.md). 
