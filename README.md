@@ -34,6 +34,8 @@ datos_oficiales/        CSV oficiales y scripts de lectura (una sola copia; siet
 - SQL concilia 7 totales oficiales (2017, 2022 a 2025, acumulado enero-mayo 2026 y enero-noviembre 2024 del Barómetro) sin diferencia. Excel y Python usan 5 (2017 o 2022 a 2025 y enero-mayo 2026, según el caso).
 - El detalle trae 8.300 filas idénticas, todas en 2016-2020 (2019: 7.525; 2017: 440). Se suman porque así cuadra el total de 2017 (6.449.883; eliminándolas daría 6.448.430). 2022-2025 no se ven afectados.
 - Diferencia entre fuentes en Maule (SIET 22.020; Barómetro 20.020), reportada y no corregida.
+- `datos_oficiales/controles_cuadratura.csv` trae 13 controles de transcripción (distintos de los 7 totales de SQL): 10 calzan exacto y 3 no. «Viajes emitidos» (50.592.328 contra 50.592.329, 1 de diferencia), «Empleo ACT regiones (miles)» (635,64 contra 635,66, redondeo) y la suma de llegadas por región de entrada contra el total de enero-noviembre de 2024 (4.589.490 contra 4.591.490: es la diferencia de Maule). Ninguno cambia las conclusiones.
+- Nacionalidades: SQL usa 149 categorías (archivo de detalle por paso); Python usa 152 (archivo por nacionalidad, sin las 9 agrupaciones por continente ni el total general).
 
 ## Cómo reproducir
 - **SQL:** desde `02_sql/`, `python cargar_base.py` crea la base y `python ejecutar_consultas.py` regenera `resultados/`. La base ya está incluida.
@@ -44,6 +46,8 @@ datos_oficiales/        CSV oficiales y scripts de lectura (una sola copia; siet
 - `Turismo_Chile_coyuntura_y_mercados_para_publicar.xlsx`: solo fórmulas.
 - `Turismo_Chile_coyuntura_y_mercados_(TD_QUERY)_para_publicar.xlsx`: agrega tablas dinámicas con segmentaciones y Power Query.
 - `Turismo_Chile_coyuntura_y_mercados (Macros)_para_publicar.xlsm`: agrega la macro que actualiza, revisa los controles y exporta el Resumen a PDF.
+- `series_excel_2022_2026.csv` se reconstruye exacto desde `llegadas_nacionalidad_mes_largo.csv`: Argentina y 10 series nombradas, y «Resto del mundo» = total general menos las 11 series nombradas.
+- Los PDF (`Resumen_turismo.pdf` y las páginas 1 a 4 de `Turismo_Chile_dashboard.pdf`) muestran cifras con punto decimal por la configuración regional del equipo al exportar; en Notion y en este README se usa formato chileno.
 - Power Query lee `series_excel_2022_2026.csv` desde el parámetro RutaCSV: para actualizar en otro computador hay que cambiar ese parámetro por la ruta completa del archivo.
 
 ## Límites
