@@ -4,8 +4,8 @@
 -- ENCARGO: "Querido/a analista: 1) ¿Por dónde entran los turistas y cómo cambió en 2026? 2) ¿De qué países vienen y cuáles explican la caída de 2026?
 --   3) ¿Cuánto depende el flujo de Argentina? 4) ¿Qué regiones concentran las entradas y cómo se relacionan con la ocupación del alojamiento?
 --   5) ¿Podemos confiar en estos datos? Quedamos a la espera de tus resultados. ¡Gracias!"
--- Flujo: AUDITAR (Q01-Q04b) -> VIEW (Q05) -> ANALIZAR (Q06-Q23)
--- MAPA DE PREGUNTAS: 1 = Q07, Q14, Q15, Q21 · 2 = Q06, Q08, Q09, Q11, Q17, Q19, Q21 · 3 = Q10, Q12, Q13, Q16, Q20, Q23 · 4 = Q15, Q18, Q22 · 5 = Q01-Q04b, Q09b
+-- Flujo: AUDITAR (Q01-Q04b) -> VIEW (Q05) -> ANALIZAR (Q06-Q27)
+-- MAPA DE PREGUNTAS (cada consulta indica además a qué pregunta responde; Q24-Q27 completan 4): 1 = Q07, Q14, Q15, Q21 · 2 = Q06, Q08, Q09, Q11, Q17, Q19, Q21 · 3 = Q10, Q12, Q13, Q16, Q20, Q23 · 4 = Q15, Q18, Q22, Q24-Q27 · 5 = Q01-Q04b, Q09b
 -- RESPUESTAS (cifras de las consultas ejecutadas):
 --   1) En 2025 entró 48,0 % por Frontera Argentina, 39,9 % por aeropuertos y 12,2 % por Frontera Norte. En ene-jul 2026: -36,1 %, +1,3 % y -5,0 % (Frontera Argentina = 99,5 % de la caída).
 --   2) Argentina 47,6 %, Brasil 11,4 %, Bolivia 9,4 % y Perú 5,9 % (2025). La caída de 2026 es de Argentina (-766.959 llegadas; 109,9 % del cambio) y, en menor medida, de Bolivia (-23.624).
